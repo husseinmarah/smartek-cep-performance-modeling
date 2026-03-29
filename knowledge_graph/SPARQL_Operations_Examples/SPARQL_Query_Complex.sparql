@@ -1,0 +1,53 @@
+            PREFIX dc: <http://purl.org/dc/elements/1.1/>
+            PREFIX ro: <http://purl.org/wf4ever/ro#>
+            PREFIX po: <http://purl.org/ontology/po/>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX tr: <http://ua.be/sdo2l/vocabulary/formalisms/processtraces#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX base: <http://ua.be/warehouserobots/vocabulary/base#>
+            PREFIX rob: <http://ua.be/warehouserobots/vocabulary/robot#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+            PREFIX wh: <http://ua.be/warehouserobots/vocabulary/warehouse#>
+            PREFIX afn: <http://jena.apache.org/ARQ/function#>
+            PREFIX scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX experiment_scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX scenario2: <http://ua.be/warehouserobots/description/scenario2#>
+            PREFIX scenario3: <http://ua.be/warehouserobots/description/scenario3#>
+
+	    SELECT ?robot ?id ?x ?y ?closeRobot ?closeRobotId ?closeRobotX ?closeRobotY ?distance
+            WHERE {
+              # Retrieve the main robot's identifier and position
+              ?robot a rob:Robot .
+              ?robot base:hasIdentifier ?id .
+              ?robot rob:hasCurrentPosition ?pos .
+              ?pos rob:hasX ?x .
+              ?pos rob:hasY ?y .
+            
+              # Retrieve the close robot's identifier and position
+              ?closeRobot a rob:Robot .
+              ?closeRobot base:hasIdentifier ?closeRobotId .
+              ?closeRobot rob:hasCurrentPosition ?closePos .
+              ?closePos rob:hasX ?closeRobotX .
+              ?closePos rob:hasY ?closeRobotY .
+            
+              # Avoid comparing a robot with itself
+              FILTER(?robot != ?closeRobot)
+            
+              # Ensure consistent ordering to avoid duplicate pairs
+              FILTER(STR(?id) < STR(?closeRobotId))
+            
+              # Ensure coordinates are numeric
+              BIND(xsd:float(?x) AS ?x_float)
+              BIND(xsd:float(?y) AS ?y_float)
+              BIND(xsd:float(?closeRobotX) AS ?closeRobotX_float)
+              BIND(xsd:float(?closeRobotY) AS ?closeRobotY_float)
+            
+              # Calculate the Euclidean distance
+              BIND(afn:sqrt(
+                  (?x_float - ?closeRobotX_float) * (?x_float - ?closeRobotX_float) +
+                  (?y_float - ?closeRobotY_float) * (?y_float - ?closeRobotY_float)
+              ) AS ?distance)
+            }
+            ORDER BY ?distance

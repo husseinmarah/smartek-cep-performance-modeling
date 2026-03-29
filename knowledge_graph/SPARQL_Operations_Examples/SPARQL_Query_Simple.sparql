@@ -1,0 +1,28 @@
+            PREFIX dc: <http://purl.org/dc/elements/1.1/>
+            PREFIX ro: <http://purl.org/wf4ever/ro#>
+            PREFIX po: <http://purl.org/ontology/po/>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX tr: <http://ua.be/sdo2l/vocabulary/formalisms/processtraces#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX base: <http://ua.be/warehouserobots/vocabulary/base#>
+            PREFIX rob: <http://ua.be/warehouserobots/vocabulary/robot#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+            PREFIX wh: <http://ua.be/warehouserobots/vocabulary/warehouse#>
+            PREFIX afn: <http://jena.apache.org/ARQ/function#>
+            PREFIX scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX experiment_scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX scenario2: <http://ua.be/warehouserobots/description/scenario2#>
+            PREFIX scenario3: <http://ua.be/warehouserobots/description/scenario3#>
+
+            SELECT ?id ?mvTask ?fromV ?toV ?fromVID ?toVID
+            WHERE {
+                ?wh base:hasIdentifier ?id.
+                ?wh rob:hasTask ?mvTask.
+                ?mvTask rob:fromVertex ?fromV.
+                ?mvTask rob:toVertex ?toV.
+                ?fromV base:hasIdentifier ?fromVID .
+                ?toV base:hasIdentifier ?toVID .
+                FILTER strstarts(str(?mvTask),str(scenario1:))
+            }

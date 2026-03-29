@@ -1,0 +1,76 @@
+            PREFIX dc: <http://purl.org/dc/elements/1.1/>
+            PREFIX ro: <http://purl.org/wf4ever/ro#>
+            PREFIX po: <http://purl.org/ontology/po/>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX tr: <http://ua.be/sdo2l/vocabulary/formalisms/processtraces#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX base: <http://ua.be/warehouserobots/vocabulary/base#>
+            PREFIX rob: <http://ua.be/warehouserobots/vocabulary/robot#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+            PREFIX wh: <http://ua.be/warehouserobots/vocabulary/warehouse#>
+            PREFIX afn: <http://jena.apache.org/ARQ/function#>
+            PREFIX scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX experiment_scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX scenario2: <http://ua.be/warehouserobots/description/scenario2#>
+            PREFIX scenario3: <http://ua.be/warehouserobots/description/scenario3#>
+
+            ########################################
+            # filter also the type of the station
+            ########################################
+            SELECT DISTINCT ?robotID ?fromVID ?toVID ?altVID ?vType
+            WHERE {
+              # Current robot's task
+              ?wh base:hasIdentifier ?robotID ;
+                  rob:hasTask ?mvTask .
+              ?mvTask rob:fromVertex ?fromV ;
+                      rob:toVertex ?toV .
+              ?fromV base:hasIdentifier ?fromVID .
+              ?toV base:hasIdentifier ?toVID .
+              
+              # --- Only consider robots sharing the same toVID ---
+              {
+                SELECT ?toVID (COUNT(?otherWh) AS ?count)
+                WHERE {
+                  ?otherWh rob:hasTask ?otherTask .
+                  ?otherTask rob:toVertex ?toV2 .
+                  ?toV2 base:hasIdentifier ?toVID .
+                }
+                GROUP BY ?toVID
+                HAVING (?count > 1)
+              }
+              FILTER STRSTARTS(?toVID, "B")
+
+              # Connected edges (direct alternatives)
+              ?line rdf:type wh:Line ;
+                    wh:hasVertex ?fromV ;
+                    wh:hasVertex ?altV .
+              ?altV base:hasIdentifier ?altVID .
+              ?altV wh:hasType ?vType .
+              FILTER (?altVID != ?fromVID)  # cannot stay in place
+              FILTER (?vType != "charging_station")  # ONLY location vertices
+
+
+              # Exclude vertices occupied as current fromVID or toVID by other robots
+              FILTER NOT EXISTS {
+                ?otherWh rob:hasTask ?otherTask .
+                ?otherTask rob:fromVertex ?altV .
+                FILTER (?otherWh != ?wh)
+              }
+              FILTER NOT EXISTS {
+                ?otherWh rob:hasTask ?otherTask .
+                ?otherTask rob:toVertex ?altV .
+                FILTER (?otherWh != ?wh)
+              }
+
+              # Exclude edges already used by other robots
+              FILTER NOT EXISTS {
+                ?otherWh rob:hasTask ?otherTask .
+                ?otherTask rob:fromVertex ?f ;
+                          rob:toVertex ?t .
+                FILTER ((?f = ?fromV && ?t = ?altV) || (?f = ?altV && ?t = ?fromV))
+              }
+            }
+            ORDER BY ?toVID ?robotID ?fromVID ?alt_toVID
+

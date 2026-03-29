@@ -1,0 +1,436 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasStatus>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#MovementTask>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Task> , <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#MovementTask> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#isPhysicalEnvironmentOf>
+        rdf:type  owl:InverseFunctionalProperty , owl:FunctionalProperty , owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#isLayoutOf>
+        rdf:type  owl:InverseFunctionalProperty , owl:FunctionalProperty , owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#InstalledSensor>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#InstalledSensor> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#InstalledActuator>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#InstalledActuator> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#fromVertex>
+        rdf:type  owl:FunctionalProperty , owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasHeight>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasBattery>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasNavigationSystem>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#ToVertex>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#ToVertex> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasCurrentOrientation>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#HasTask>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#HasTask> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#HasVertex>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/warehouse#HasVertex> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#toVertex>
+        rdf:type  owl:FunctionalProperty , owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasIndex>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasStartPosition>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasVoltage>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasWorkForce>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+owl:differentFrom  rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasTemperature>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#FromVertex>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#FromVertex> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#CurrentPosition>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#CurrentPosition> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#isLineOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasMovement>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasRobot>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasSequenceId>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasActuator>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#PhysiscalEnvironment>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/warehouse#PhysiscalEnvironment> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasRobot>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasFleetSize>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#HasLine>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/warehouse#HasLine> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasLastChargingTime>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasLocation>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#isSensorOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#isBatteryOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#ChargingStation>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#ChargingStation> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasStorageCapacity>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#BatteryPack>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#BatteryPack> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasContainer>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasAngle>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#StartPosition>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Position> , <http://ua.be/warehouserobots/vocabulary/robot#StartPosition> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasEndPosition>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasVelocity>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#HasPhysicalEnvironment>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/warehouse#HasPhysicalEnvironment> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Sensor>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#Sensor> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#DeployedAgent>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#DeployedAgent> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasAgent>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasCompletedTasks>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#HasLayout>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/warehouse#HasLayout> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasRoll>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#EndPosition>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Position> , <http://ua.be/warehouserobots/vocabulary/robot#EndPosition> .
+
+owl:Nothing  rdf:type  owl:Class .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasVertex>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasCurrentPosition>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasType>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasEstimatedDuration>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#HasRobot>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/warehouse#HasRobot> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#isReleased>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasQueueSize>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/base#hasIdentifier>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#isLocatedAt>
+        rdf:type  owl:FunctionalProperty , owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasCapacity>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasUpdateTime>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasY>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasLength>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Task>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#Task> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasDepth>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Robot>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#Robot> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#LeftMotor>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#Actuator> , <http://ua.be/warehouserobots/vocabulary/robot#LeftMotor> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#BrickPi3>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#ComputationModule> , <http://ua.be/warehouserobots/vocabulary/robot#BrickPi3> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasLevel>
+        rdf:type  owl:DatatypeProperty .
+
+owl:Thing  rdf:type  owl:Class .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasSensor>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#isAvailable>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Location>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Location> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Actuator>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#Actuator> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasClosestCS>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasLayout>
+        rdf:type  owl:InverseFunctionalProperty , owl:FunctionalProperty , owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasConsumptionRate>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasAddress>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasTask>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Battery>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Battery> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Agent>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Agent> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#isAgentOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasX>
+        rdf:type  owl:DatatypeProperty .
+
+owl:topObjectProperty
+        rdf:type  owl:SymmetricProperty , owl:TransitiveProperty , owl:ObjectProperty .
+
+owl:topDataProperty  rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasManufacturer>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/description/bundle/classes>
+        rdf:type         owl:Ontology ;
+        rdfs:comment     "Generated by Owl Reason 2.15.0" ;
+        owl:imports      <http://ua.be/warehouserobots/description/bundle> ;
+        owl:versionInfo  "1774783895" .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#WarehouseDigitalTwin>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/warehouse#WarehouseDigitalTwin> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasPriority>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#ComputationModule>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#ComputationModule> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasY>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasCurrent>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasLine>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasChargingSpeed>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasSensorType>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Orientation>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Orientation> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasWidth>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasMode>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasStartTime>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#isRobotOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasMeasurement>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://opencaesar.io/oml#hasSource>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#isActuatorOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasPitch>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Position>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#Position> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#RightMotor>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#Actuator> , <http://ua.be/warehouserobots/vocabulary/robot#RightMotor> .
+
+<http://opencaesar.io/oml#hasTarget>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasTag>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasYaw>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasX>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasEndTime>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasVersion>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#isTaskOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasActuatorType>
+        rdf:type  owl:FunctionalProperty , owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#CurrentOrientation>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#CurrentOrientation> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#isClosestCSto>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#Layout>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/warehouse#Layout> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#Vertex>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/warehouse#Vertex> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasSerialNumber>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasAgentName>
+        rdf:type  owl:DatatypeProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#UltraSonic>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#Sensor> , <http://ua.be/warehouserobots/vocabulary/robot#UltraSonic> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#hasPhysicalEnvironment>
+        rdf:type  owl:InverseFunctionalProperty , owl:FunctionalProperty , owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#Line>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/warehouse#Line> .
+
+<http://ua.be/warehouserobots/vocabulary/warehouse#isVertexOf>
+        rdf:type  owl:ObjectProperty .
+
+<http://ua.be/warehouserobots/vocabulary/robot#ClosestChargingStation>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/robot#ClosestChargingStation> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#Raspberry-Pi>
+        rdf:type         owl:Class ;
+        rdfs:subClassOf  <http://ua.be/warehouserobots/vocabulary/base#IdentifiedThing> , <http://ua.be/warehouserobots/vocabulary/robot#ComputationModule> , <http://ua.be/warehouserobots/vocabulary/robot#Raspberry-Pi> .
+
+<http://ua.be/warehouserobots/vocabulary/robot#hasGyroAngle>
+        rdf:type  owl:DatatypeProperty .

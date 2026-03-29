@@ -1,0 +1,68 @@
+            PREFIX dc: <http://purl.org/dc/elements/1.1/>
+            PREFIX ro: <http://purl.org/wf4ever/ro#>
+            PREFIX po: <http://purl.org/ontology/po/>
+            PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+            PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+            PREFIX tr: <http://ua.be/sdo2l/vocabulary/formalisms/processtraces#>
+            PREFIX owl: <http://www.w3.org/2002/07/owl#>
+            PREFIX base: <http://ua.be/warehouserobots/vocabulary/base#>
+            PREFIX rob: <http://ua.be/warehouserobots/vocabulary/robot#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            PREFIX ofn: <http://www.ontotext.com/sparql/functions/>
+            PREFIX wh: <http://ua.be/warehouserobots/vocabulary/warehouse#>
+            PREFIX afn: <http://jena.apache.org/ARQ/function#>
+            PREFIX scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX experiment_scenario1: <http://ua.be/warehouserobots/description/experiment_scenario1#>
+            PREFIX scenario2: <http://ua.be/warehouserobots/description/scenario2#>
+            PREFIX scenario3: <http://ua.be/warehouserobots/description/scenario3#>
+
+ 	    DELETE {
+              ?mvTask rob:fromVertex ?fromV .
+              ?mvTask rob:toVertex ?toV .
+            }
+            INSERT {
+              # Reassign the task to new vertices
+              ?mvTask rob:fromVertex scenario1:vA .
+              ?mvTask rob:toVertex scenario1:vL .
+            
+              # Link task to robot
+              ?robotWithMaxV rob:hasTask ?mvTask .
+            
+              # Add aggregated metadata
+              ?robotWithMaxV rob:maxVelocity ?maxVelocity .
+              ?robotWithMaxV rob:minVelocity ?minVelocity .
+              ?robotWithMaxV rob:avgVelocity ?avgVelocity .
+              ?robotWithMaxV rob:allTasks ?allTasks .
+            
+              # Add timestamp and status
+              ?robotWithMaxV rob:assignedAt ?now .
+              ?robotWithMaxV rob:status "ReassignedDueToMaxVelocity" .
+            }
+            WHERE {
+              # Step 1: Find the robot with maximum velocity
+              {
+                SELECT ?robotWithMaxV (MAX(?robotV) AS ?maxVelocity)
+                                       (MIN(?robotV) AS ?minVelocity)
+                                       (AVG(?robotV) AS ?avgVelocity)
+                       (GROUP_CONCAT(?mvTask; SEPARATOR=",") AS ?allTasks)
+                WHERE {
+                  ?robotWithMaxV a rob:Robot ;
+                                 rob:hasVelocity ?robotV ;
+                                 rob:hasTask ?mvTask .
+                }
+                GROUP BY ?robotWithMaxV
+                ORDER BY DESC(?maxVelocity)
+                LIMIT 1
+              }
+            
+              # Step 2: Apply threshold filter
+              FILTER(?maxVelocity > 10)
+            
+              # Step 3: Get existing task vertices for deletion
+              ?robotWithMaxV rob:hasTask ?mvTask .
+              ?mvTask rob:fromVertex ?fromV .
+              ?mvTask rob:toVertex ?toV .
+            
+              # Step 4: Bind timestamp
+              BIND(NOW() AS ?now)
+            }
