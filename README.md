@@ -57,4 +57,4 @@ Located under `knowledge_graph/SPARQL_Operations_Examples/`:
 
 - The `~` prefix in dataset folders indicates approximate triple counts.
 - Use the same store and query engine settings across runs to ensure fair benchmarking.
-- Most the artifact were use to conduct the performance modeling on single components and also in the end-to-end evaluation that includes all the components of SMARTEK-CEP platform.
+- Most the artifact were use to conduct the performance modeling on single components and also in the end-to-end evaluation that includes all the components of SMARTEK-CPS platform.
